@@ -47,30 +47,30 @@
 #         p.name for p in paths
 #         if not p.is_directory
 #     ]
-from fastapi import APIRouter, UploadFile, File
-from app.services.adls_service import upload_to_adls, list_files_from_adls
+# from fastapi import APIRouter, UploadFile, File
+# from app.services.adls_service import upload_to_adls, list_files_from_adls
 
-router = APIRouter(
-    prefix="/api/v1/files",
-    tags=["Files"]
-)
+# router = APIRouter(
+#     prefix="/api/v1/files",
+#     tags=["Files"]
+# )
 
-@router.post("/upload")
-async def upload_file(file: UploadFile = File(...)):
-    data = await file.read()
-    upload_to_adls(
-        path="vinayak_mehra/gold",
-        filename=file.filename,
-        data=data
-    )
-    return {
-        "status": "uploaded",
-        "filename": file.filename
-    }
+# @router.post("/upload")
+# async def upload_file(file: UploadFile = File(...)):
+#     data = await file.read()
+#     upload_to_adls(
+#         path="vinayak_mehra/gold",
+#         filename=file.filename,
+#         data=data
+#     )
+#     return {
+#         "status": "uploaded",
+#         "filename": file.filename
+#     }
 
-@router.get("/list")
-def list_files():
-    files = list_files_from_adls("vinayak_mehra/gold")
-    return {
-        "files": files
-    } 
+# @router.get("/list")
+# def list_files():
+#     files = list_files_from_adls("vinayak_mehra/gold")
+#     return {
+#         "files": files
+#     } 
